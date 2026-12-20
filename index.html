@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--
+MIT License
+
+Copyright (c) 2026 HemeSteps contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#faf9f6">
+<title>HemeSteps · Red cell indices</title>
+<link rel="icon" href="data:,">
+<style>
+* {box-sizing:border-box}
+:root {--ink:#20262e;--muted:#606872;--accent:#b02043;--line:#e1e0dd;--rose:#fff1f1;--green:#11634b;color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:#faf9f6}
+body,h1,h2,h3,p,dl,dd {margin:0}
+button,input {font:inherit;color:inherit}
+button {border:0;background:none;cursor:pointer;font-size:14px;font-weight:630;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0;min-height:40px}
+button:hover,a {color:var(--accent)}
+button:active {transform:translateY(1px)}
+:focus-visible {outline:3px solid #14708e;outline-offset:3px}
+[tabindex="-1"]:focus {outline:0}
+[hidden] {display:none!important}
+.icon {width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.shell {width:min(1030px,92%);margin:0 auto}
+.row,.actions,nav,.brand,footer span,.answer-row,.controls label {display:flex;align-items:center}
+.row {justify-content:space-between;gap:12px}
+header {background:white;border-bottom:1px solid var(--line)}
+.brand {font-size:23px;font-weight:760;letter-spacing:-1px;gap:6px}
+nav {gap:32px;color:var(--muted)}
+nav button {height:76px;border-bottom:3px solid transparent;padding:3px 2px 0}
+nav button[aria-current] {border-color:var(--accent);color:var(--accent)}
+.intro {margin:46px 0 25px}
+.caps {font-size:11px;text-transform:uppercase;font-weight:750;letter-spacing:1.65px;color:var(--accent)}
+h1 {font-size:clamp(32px,4vw,44px);letter-spacing:-.045em;line-height:1.17;margin-top:6px}
+h2 {line-height:1.22;letter-spacing:-.04em;font-size:28px}
+h3 {font-size:22px;letter-spacing:-.03em}
+.actions {gap:10px}
+.outline,.primary {background:white;border:1px solid #d7d6d3;padding:0 16px;min-height:44px;border-radius:11px}
+.outline:hover {border-color:var(--accent)}
+.primary {background:var(--accent);color:white;border-color:transparent;min-height:50px;padding:0 23px;font-size:15px}
+.primary:hover {background:#8a1834;color:white}
+#number,.share strong,dd,.math,.page {font-variant-numeric:tabular-nums}
+.grid {display:grid;grid-template-columns:minmax(0,1.85fr) minmax(300px,1fr);gap:24px;align-items:start}
+.panel,dialog {background:white;border-radius:21px;border:1px solid var(--line);box-shadow:0 3px 9px #36221c05}
+.panel {padding:32px}
+#exercise {padding:30px 34px 24px}
+#lesson {overflow:hidden;padding:0}
+.illustration {background-color:#fbe8e6;background-image:radial-gradient(#e5c3c1 .8px,transparent .9px);background-size:13px 13px;display:flex;justify-content:center}
+.illustration svg {width:100%;max-height:228px}
+#notes {padding:26px 28px 22px}
+#notes h3 {margin:4px 0}
+p,.small,footer {color:var(--muted);font-size:15px}
+.small,footer {font-size:13px}
+#notes button,.text {color:var(--accent);margin-top:12px}
+#notes button:hover,.text:hover {text-decoration:underline}
+.progress {display:flex;gap:6px;margin:13px 0 28px}
+.progress i {height:5px;flex:1;background:#ecebed;border-radius:100px}
+.progress .current {background:var(--accent)}
+.progress .good {background:#268568}
+.progress .miss {background:#e2a662}
+.score {font-size:14px;color:var(--muted);display:flex;align-items:center;gap:5px}
+.score .icon {color:var(--green)}
+#prompt {font-size:clamp(26px,3vw,34px);margin-bottom:3px}
+#prompt em {font-style:normal;color:var(--accent)}
+dl {display:grid;grid-template-columns:repeat(3,1fr);background:#f7f6f3;border:1px solid #efede9;padding:19px 0;border-radius:14px;margin:24px 0}
+dl>div {padding:0 8px;text-align:center}
+dl>div+div {border-left:1px solid #e2dfdc}
+dt {color:var(--muted);font-size:13px;font-weight:650}
+dd {font-size:24px;font-weight:700;letter-spacing:-.03em;margin-top:4px}
+dd span {font-size:13px;color:var(--muted);font-weight:500;letter-spacing:0;white-space:nowrap}
+label,.strong {font-weight:650;font-size:14px}
+.answer-row {gap:12px;margin-top:9px}
+.entry,input:not([type="checkbox"]) {min-width:0;flex:1;width:100%}
+.entry {display:flex;align-items:center;position:relative}
+.entry span {position:absolute;right:15px;font-size:15px;color:var(--muted);pointer-events:none}
+input:not([type="checkbox"]) {height:50px;padding:0 54px 0 15px;border:1px solid #c8c8c9;border-radius:11px;background:white;font-size:18px}
+input::placeholder {color:#858a90}
+input[type="checkbox"] {width:18px;height:18px;accent-color:var(--accent);margin:0 9px 0 0}
+#invalid {color:var(--accent);margin-top:4px}
+#invalid:empty,#notice:empty {display:none}
+#reveal {color:var(--muted);margin-top:12px}
+.math,.feedback {padding:15px 18px;border-radius:12px;background:#f7f6f3;line-height:1.65;overflow-wrap:anywhere}
+.feedback {margin-bottom:15px;background:#fff4e4;color:#74401d}
+.feedback.good {background:#eef8f4;color:var(--green)}
+.feedback p {color:inherit;margin-top:5px}
+.feedback p:last-child {font-size:14px}
+footer {padding:25px 0 32px}
+footer span {gap:6px}
+dialog {width:min(92%,440px);padding:26px}
+dialog::backdrop {background:#18172466}
+dialog p {margin:12px 0}
+#close {font-size:26px;width:40px}
+.share {background:var(--rose);border-radius:12px;padding:14px;margin:18px 0}
+.share strong {font-size:22px;letter-spacing:2px}
+#join {padding-right:8px}
+#notice {font-size:13px;overflow-wrap:anywhere}
+.guide-cards {display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.guide-cards .panel {padding:24px}
+.guide-cards .math {margin:18px 0 14px;font-weight:650;color:var(--accent);background:var(--rose)}
+.guide-cards h2 {margin-bottom:4px}
+.guide-cards h2+p {min-height:48px}
+.guide-cards .small {margin-top:6px}
+#guide>p {margin:15px 0}
+#guide>p:first-child {margin-bottom:20px}
+.result {padding:12px 0;border-bottom:1px solid var(--line)}
+.result .strong {color:#8d4d19}
+.result .good {color:var(--green)}
+.result .small {display:block;margin-top:3px}
+.summary {margin:0 0 12px}
+#exercise .actions {margin:20px 0 0;flex-wrap:wrap}
+.controls {margin:0 0 18px}
+.page+.page {margin-top:20px}
+.page h2 {margin:8px 0}
+table {width:100%;border-collapse:collapse;margin:25px 0;font-size:15px;text-align:left}
+th,td {padding:14px 7px;border-bottom:1px solid var(--line)}
+th {background:#f4f2ef;font-size:14px}
+th small {font-weight:400;display:block}
+.blank {display:inline-block;min-width:65px;border-bottom:1px solid #777}
+.working-space {background:repeating-linear-gradient(transparent 0 30px,#ddd 30px 31px);height:125px;margin-bottom:16px}
+.sheet-label {display:none}
+@media screen and (max-width:900px) {
+ .grid {gap:16px;grid-template-columns:minmax(0,1.6fr) minmax(248px,1fr)}
+ #exercise,#notes,.panel {padding:22px}
+ dd span {display:block}
+ .guide-cards {grid-template-columns:1fr}
+ .guide-cards h2+p {min-height:0}
+ .intro {margin:30px 0 20px}
+}
+@media screen and (max-width:760px) {
+ .grid {grid-template-columns:1fr}
+ header .row {flex-direction:column;gap:3px;padding-top:10px}
+ nav {width:100%;justify-content:space-around;gap:2px}
+ nav button {height:48px;font-size:13px;gap:5px}
+ .brand {font-size:21px}
+ .brand svg {width:32px;height:32px}
+ #lesson {display:flex;align-items:stretch}
+ .illustration {width:34%;flex:none;align-items:center}
+ #notes {padding:18px}
+ .intro {flex-wrap:wrap;gap:12px}
+ .outline {min-height:40px;font-size:13px;padding:0 13px}
+ footer {align-items:flex-start!important;flex-direction:column;gap:8px!important}
+ .page {padding:16px}
+ .sheet-label {display:inline;color:var(--muted);font-size:12px}
+ table,tbody {display:block}
+ thead {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ tr {display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid #ddd;gap:4px;padding:12px 0}
+ td {display:block;border:none;padding:0;font-size:14px}
+ td:first-child {grid-column:1/-1;font-weight:bold}
+ td:last-child,.key td {grid-column:1/-1}
+ table {margin:12px 0}
+ .controls {flex-wrap:wrap}
+}
+@media screen and (max-width:540px) {
+ .intro {margin:20px 0 16px}
+ .intro .actions {width:100%;justify-content:space-between}
+ .caps {font-size:10px}
+ .panel,#exercise {padding:18px 16px;border-radius:16px}
+ .progress {margin:10px 0 19px}
+ p {font-size:14px}
+ dl {margin:17px 0;padding:13px 0}
+ dd {font-size:22px;margin-top:2px}
+ dd span {font-size:12px}
+ .answer-row {gap:8px}
+ .primary {padding:0 13px;font-size:14px}
+ .small {font-size:12px}
+ .row {gap:6px}
+ .score {font-size:13px}
+ #lesson {display:block}
+ .illustration {width:100%;height:156px}
+ .illustration svg {height:100%}
+ #lesson h3 {font-size:20px}
+ #notes button,.text,#reveal {margin-top:6px}
+ #notes {padding:17px}
+ .sheet-label {display:block}
+ .key .sheet-label {display:inline}
+ .feedback {font-size:15px}
+ .controls label {font-size:13px}
+}
+@media screen and (max-width:370px) {
+ nav .icon,.primary .icon {display:none}
+ button {font-size:13px}
+ .primary {padding:0 10px}
+ .share {padding:8px}
+ .share strong {font-size:18px}
+ dialog {padding:16px}
+}
+@page {size:A4;margin:15mm}
+@media print {
+ body,html {color:#111;background:white}
+ header,.intro,footer,#guide,#practice,.controls,dialog,.sheet-label {display:none!important}
+ #sheet[hidden] {display:block!important}
+ .shell,table {width:100%}
+ .page {padding:0;border:0;box-shadow:none}
+ .page+.page {break-before:page;margin:0}
+ .working-space {height:55mm}
+ .page th,.page td {font-size:11pt;padding:4mm 1mm}
+ .page p {font-size:10pt}
+ .page .caps {font-size:9pt}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+  <symbol id="paper" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM9 11h6m-6 4h5M14 3v5h5"/></symbol>
+  <symbol id="pen" viewBox="0 0 24 24"><path d="m3 21 1-5L17 3a2.8 2.8 0 0 1 4 4L8 20zm12-16 4 4"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="switch" viewBox="0 0 24 24"><path d="M3 7h17m-4-4 4 4-4 4m5 6H4m4-4-4 4 4 4"/></symbol>
+  <symbol id="tick" viewBox="0 0 24 24"><path d="m5 12 5 5 10-10"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+  <symbol id="bulb" viewBox="0 0 24 24"><path d="M9 17c0-3-4-4-4-8a7 7 0 0 1 14 0c0 4-4 5-4 8zm1 4h4"/></symbol>
+  <symbol id="printer" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H2V8h20v9h-4M6 14h12v7H6zm12-3h.1"/></symbol>
+  <symbol id="dice" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path stroke-width="3" d="M8 8h.1M16 16h.1M12 12h.1"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 3 6q0 12 9 16 9-4 9-16zM8 12l3 3 5-6"/></symbol>
+  <radialGradient id="membrane" cx=".49" cy=".44" r=".55">
+    <stop stop-color="#ffa393"/><stop offset=".34" stop-color="#ff887d"/><stop offset=".54" stop-color="#c52440"/>
+    <stop offset=".78" stop-color="#ec474e"/><stop offset=".9" stop-color="#fa625f"/><stop offset="1" stop-color="#c42740"/>
+  </radialGradient>
+  <linearGradient id="edge" x2="0.2" y2="1">
+    <stop stop-color="#e33146"/><stop offset=".7" stop-color="#a20e32"/><stop offset="1" stop-color="#780e2e"/>
+  </linearGradient>
+  <linearGradient id="light" x2=".3" y2="1">
+    <stop stop-color="#ffbea5" stop-opacity=".74"/><stop offset=".55" stop-color="#ff9884" stop-opacity="0"/>
+    <stop offset="1" stop-color="#7d052a" stop-opacity=".4"/>
+  </linearGradient>
+  <g id="cell">
+    <path d="M-100 0C-104 62 4 86 73 45Q103 27 100 0Z" fill="url(#edge)"/>
+    <ellipse rx="100" ry="52" fill="url(#membrane)"/>
+    <ellipse rx="99" ry="52" fill="url(#light)"/>
+    <path d="M-85-17Q-61-47 5-46Q-41-45-85-17" fill="#ffe9d5" opacity=".76"/>
+    <path d="M-43 2Q-12 23 40 3Q2 32-43 2" fill="#ffb09c" opacity=".7"/>
+  </g>
+</defs>
+</svg>
+<header><div class="shell row">
+  <div class="brand"><svg width="39" height="38" viewBox="-115 -103 230 206" aria-hidden="true"><use href="#cell" transform="rotate(-34) scale(1 1.28)"/></svg>HemeSteps</div>
+  <nav aria-label="Study tools">
+    <button data-view="practice" aria-current="page"><svg class="icon"><use href="#pen"/></svg>Practice</button>
+    <button data-view="guide"><svg class="icon"><use href="#book"/></svg>Formulas</button>
+    <button data-view="sheet"><svg class="icon"><use href="#paper"/></svg>Worksheet</button>
+  </nav>
+</div></header>
+<main class="shell">
+  <div class="row intro">
+    <div><div class="caps">Haematology</div><h1 id="title" tabindex="-1">Red cell indices</h1></div>
+    <div class="actions">
+      <button class="outline" id="set" aria-haspopup="dialog"><svg class="icon"><use href="#switch"/></svg>Set <span id="number"></span></button>
+      <button class="outline" id="new"><svg class="icon"><use href="#dice"/></svg>New set</button>
+    </div>
+  </div>
+  <noscript>Enable JavaScript in your browser to start the exercise.</noscript>
+  <div id="practice" class="grid">
+    <section class="panel" id="exercise" aria-label="Practice question"></section>
+    <aside class="panel" id="lesson">
+      <div class="illustration">
+        <svg viewBox="0 0 340 206" role="img" aria-label="Illustration of three red blood cells with depressed centres">
+          <g fill="none" stroke="#ca304a" stroke-opacity=".24" stroke-dasharray="4 4"><circle cx="175" cy="104" r="87"/><circle cx="175" cy="104" r="99"/></g>
+          <use href="#cell" transform="translate(279 39) rotate(29) scale(.37 .45)"/>
+          <use href="#cell" transform="translate(167 99) rotate(-19) scale(.99 1.08)"/>
+          <use href="#cell" transform="translate(58 169) rotate(22) scale(.44 .58)"/>
+          <path d="M195 132l33 36h62" fill="none" stroke="#92213b"/>
+          <circle cx="195" cy="132" r="3" fill="white" stroke="#92213b"/>
+          <text x="240" y="161" fill="#802839" font-size="11" font-weight="700" letter-spacing="1.5">RBC</text>
+        </svg>
+      </div>
+      <div id="notes"></div>
+    </aside>
+  </div>
+  <section id="guide" hidden></section>
+  <section id="sheet" hidden>
+    <div class="row controls">
+      <label><input type="checkbox" id="answers"> Include answer key</label>
+      <button class="primary" id="print"><svg class="icon"><use href="#printer"/></svg>Print / PDF</button>
+    </div>
+    <div id="pages"></div>
+  </section>
+</main>
+<footer class="row shell">
+  <span>Fictional exercises for study only. No clinical use.</span>
+  <span><svg class="icon"><use href="#shield"/></svg><span id="storage">Progress stays on this device</span></span>
+</footer>
+<dialog id="sets" aria-labelledby="dialog-title">
+  <form id="choose">
+    <div class="row"><h2 id="dialog-title">Practice sets</h2><button type="button" id="close" aria-label="Close">×</button></div>
+    <p>Share this code so classmates can practise the same six questions. Scores stay private.</p>
+    <div class="row share"><strong id="shareCode"></strong><button type="button" id="share" class="outline"><svg class="icon"><use href="#copy"/></svg><span id="copyText">Copy code</span></button></div>
+    <p id="notice" role="status"></p>
+    <label for="join">Enter a six-digit set code</label>
+    <div class="answer-row"><input id="join" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="000000" autocomplete="off"><button class="primary">Open set</button></div>
+    <p class="small">Opening a different set replaces your current progress.</p>
+  </form>
+</dialog>
+<script>
+// Pure calculations shared by the browser and the Node.js test suite.
+// All input values are stored in tenths, so ties in rounding are exact.
+const HemeSteps = (() => {
+  'use strict';
+
+  const topics = {
+    MCV: {
+      full: 'Mean corpuscular volume', unit: 'fL', title: 'Cell volume',
+      note: 'How much space does one red cell take up on average? MCV measures this volume in femtolitres.',
+      tip: 'Divide the packed cell volume by the cell count. Haemoglobin is not needed.',
+      numerator: 'hct', factor: 10, denominator: 'rbc'
+    },
+    MCH: {
+      full: 'Mean corpuscular haemoglobin', unit: 'pg', title: 'Mass per cell',
+      note: 'How much haemoglobin does one red cell carry on average? MCH measures this mass in picograms.',
+      tip: 'Use the cell count as the denominator. Haematocrit is not needed.',
+      numerator: 'hb', factor: 10, denominator: 'rbc'
+    },
+    MCHC: {
+      full: 'Mean corpuscular haemoglobin concentration', unit: 'g/dL', title: 'Concentration',
+      note: 'How concentrated is the haemoglobin inside packed red cells? MCHC measures grams per decilitre of red cells.',
+      tip: 'Use the haematocrit as a percentage here. The factor of 100 accounts for that percentage.',
+      numerator: 'hb', factor: 100, denominator: 'hct'
+    }
+  };
+  const measures = {
+    hb: { name: 'Hb', label: 'Haemoglobin', unit: 'g/dL' },
+    hct: { name: 'Hct', label: 'Haematocrit (PCV)', unit: '%' },
+    rbc: { name: 'RBC', label: 'Red cell count', unit: '10⁶/µL' }
+  };
+  const keys = Object.keys(topics);
+  const ids = [0, 1, 2, 3, 4, 5];
+  const validCode = code => typeof code === 'string' && /^[0-9]{6}$/.test(code);
+  const fmt = n => (n / 10).toFixed(1);
+
+  function parseAnswer(raw) {
+    const s = String(raw).trim().replace(',', '.');
+    if (!/^\d{1,4}(?:\.\d)?$/.test(s)) return undefined;
+    const [whole, tenth = '0'] = s.split('.');
+    return Number(whole) * 10 + Number(tenth);
+  }
+
+  function solve(sample) {
+    const t = topics[sample.key];
+    const a = sample[t.numerator], b = sample[t.denominator];
+    if (![a, b].every(v => Number.isInteger(v) && v > 0 && v <= 10000)) {
+      throw new RangeError('Expected positive integer tenths.');
+    }
+    // Round half up once, directly to tenths of the output unit.
+    const result = Math.floor((2 * a * t.factor * 10 + b) / (2 * b));
+    return {
+      result,
+      formula: '(' + measures[t.numerator].name + ' × ' + t.factor + ') ÷ ' + measures[t.denominator].name,
+      working: '(' + fmt(a) + ' × ' + t.factor + ') ÷ ' + fmt(b),
+      answer: fmt(result) + ' ' + t.unit
+    };
+  }
+
+  // Keep this generator stable. A printed worksheet must match the same code offline.
+  function generate(code) {
+    if (!validCode(code)) throw new RangeError('A set code needs six digits.');
+    let seed = Number(code);
+    function draw(n) {
+      seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
+      return Math.floor(seed * n / 4294967296);
+    }
+    return ids.map(i => {
+      const key = keys[i % keys.length];
+      const rbc = 34 + draw(21);
+      const hct = Math.round(rbc * (71 + draw(34)) / 10);
+      const hb = Math.round(hct * (29 + draw(8)) / 100);
+      return { key, hb, hct, rbc };
+    });
+  }
+
+  function start(code, order = ids) {
+    if (!validCode(code)) throw new RangeError('Invalid set code.');
+    return { code, order: [...order], pos: 0, answers: [] };
+  }
+
+  // Browser storage can be unavailable, cleared or from an incompatible release.
+  function validSession(s) {
+    return !!s && validCode(s.code) && Array.isArray(s.order) &&
+      s.order.length > 0 && s.order.length <= ids.length &&
+      s.order.every((id, i) => ids.includes(id) && (!i || id > s.order[i-1])) &&
+      Number.isInteger(s.pos) && s.pos >= 0 && s.pos <= s.order.length &&
+      Array.isArray(s.answers) && s.answers.length <= s.order.length &&
+      [s.pos, s.pos + 1].includes(s.answers.length) &&
+      s.answers.every(a => a === null || (Number.isInteger(a) && a >= 0 && a < 100000));
+  }
+
+  function missed(s) {
+    const questions = generate(s.code);
+    return s.order.filter((id, i) => i < s.answers.length &&
+      solve(questions[id]).result !== s.answers[i]);
+  }
+  return { topics, measures, ids, validCode, fmt, parseAnswer, solve, generate, start, validSession, missed };
+})();
+if (typeof module !== 'undefined' && module.exports) module.exports = HemeSteps;
+</script>
+<script>
+// HemeSteps browser interface. Only generated data and validated numbers enter templates.
+(() => {
+  'use strict';
+  const { topics, measures, fmt, solve, generate, start, missed, validSession,
+    validCode, parseAnswer } = HemeSteps;
+  const $ = id => document.getElementById(id);
+  const icon = name => '<svg class="icon" aria-hidden="true"><use href="#' + name + '"/></svg>';
+  const storeKey = 'hemesteps:v1';
+  const hosted = ['http:', 'https:'].includes(location.protocol);
+  const requested = new URLSearchParams(location.hash.slice(1)).get('set');
+  let saved;
+  try { saved = JSON.parse(localStorage.getItem(storeKey)); } catch { /* private browser */ }
+  let session = validSession(saved) ? saved : start('125213');
+  if (validCode(requested) && requested !== session.code) session = start(requested);
+  let questions = generate(session.code);
+  let view = 'practice';
+
+  function save() {
+    try {
+      localStorage.setItem(storeKey, JSON.stringify(session));
+      $('storage').textContent = 'Progress saved on this device';
+    } catch {
+      $('storage').textContent = 'Progress lasts until you close or reload this page';
+    }
+  }
+
+  function show(next, focus = true) {
+    view = next;
+    for (const id of ['practice', 'guide', 'sheet']) $(id).hidden = next !== id;
+    for (const button of document.querySelectorAll('nav button')) {
+      if (button.dataset.view === next) button.setAttribute('aria-current', 'page');
+      else button.removeAttribute('aria-current');
+    }
+    $('title').textContent = { practice: 'Red cell indices', guide: 'Formula guide', sheet: 'Class worksheet' }[next];
+    if (focus) {
+      $('title').focus({preventScroll:true});
+      window.scrollTo(0, 0);
+    }
+  }
+
+  function begin(code, order, nextView = 'practice') {
+    session = start(code, order);
+    questions = generate(code);
+    if (hosted) {
+      try { history.replaceState(null, '', '#set=' + code); } catch { /* embedded viewer */ }
+    }
+    $('answers').checked = false;
+    renderSet();
+    show(nextView);
+  }
+
+  function renderSet() {
+    $('number').textContent = session.code;
+    drawWorksheet();
+    drawExercise();
+  }
+
+  function drawExercise(focus = false) {
+    save();
+    const { pos, order, answers } = session;
+    const wrong = missed(session);
+    const score = answers.length - wrong.length;
+    const total = order.length;
+    if (pos === total) return summary(wrong, score);
+    const q = questions[order[pos]];
+    const t = topics[q.key], solution = solve(q);
+    const graded = answers.length > pos;
+    const segments = order.map((id, i) => {
+      const color = i < answers.length ? (wrong.includes(id) ? 'miss' : 'good') : i === pos ? 'current' : '';
+      return '<i class="' + color + '"></i>';
+    }).join('');
+    const values = Object.entries(measures).map(([key, m]) =>
+      `<div><dt title="${m.label}">${m.name}</dt><dd>${fmt(q[key])} <span>${m.unit}</span></dd></div>`).join('');
+    $('exercise').innerHTML = `
+      <div class="row"><span class="strong">Question ${pos+1} of ${total}</span>
+        <span class="score">${icon('tick')}${score} correct</span></div>
+      <div class="progress" aria-hidden="true">${segments}</div>
+      <h2 id="prompt" tabindex="-1">Calculate <em>${q.key}</em></h2><p>${t.full}</p>
+      <dl>${values}</dl><div id="response"></div>`;
+    $('notes').innerHTML = `
+      <div class="caps">${q.key} · ${t.unit}</div><h3>${t.title}</h3>
+      <p>${t.note}</p><button id="reference">View formula guide ${icon('arrow')}</button>`;
+    $('reference').onclick = () => show('guide');
+
+    if (graded) {
+      const a = answers[pos];
+      const correct = a === solution.result;
+      const message = correct ? 'Correct' : a === null ? 'Worked solution' : 'Your answer was ' + fmt(a) + ' ' + t.unit;
+      $('response').innerHTML = `
+        <div id="feedback" tabindex="-1" class="feedback ${correct ? 'good' : ''}">
+          <strong>${message}</strong>
+          <p>${q.key} = ${solution.formula}<br>${solution.working} = <b>${solution.answer}</b></p>
+          <p>${t.tip}</p>
+        </div>
+        <button id="next" class="primary">${pos+1 === total ? 'View results' : 'Next question'} ${icon('arrow')}</button>`;
+      $('next').onclick = () => { session.pos++; drawExercise(true); };
+      if (focus) $('feedback').focus();
+      return;
+    }
+
+    $('response').innerHTML = `
+      <form id="attempt">
+        <div class="row"><label for="answer">Your answer</label><span class="small" id="round">Round to 1 decimal place</span></div>
+        <div class="answer-row">
+          <div class="entry"><input id="answer" inputmode="decimal" autocomplete="off" placeholder="0.0"
+            aria-describedby="round unit invalid"><span id="unit">${t.unit}</span></div>
+          <button class="primary">Check answer ${icon('arrow')}</button>
+        </div>
+        <p id="invalid" role="alert"></p>
+      </form>
+      <div class="row">
+        <button id="hint" class="text" aria-expanded="false" aria-controls="formula">${icon('bulb')}Show formula</button>
+        <button id="reveal">Skip &amp; see solution</button>
+      </div>
+      <div class="math" id="formula" hidden>${q.key} = ${solution.formula}<br><span class="small">${t.tip}</span></div>`;
+    $('attempt').onsubmit = event => {
+      event.preventDefault();
+      const a = parseAnswer($('answer').value);
+      if (a === undefined) {
+        $('invalid').textContent = 'Enter a number with at most one decimal place, such as 28.5.';
+        $('answer').focus();
+        return;
+      }
+      session.answers.push(a);
+      drawExercise(true);
+    };
+    $('hint').onclick = () => {
+      const visible = $('formula').hidden;
+      $('formula').hidden = !visible;
+      $('hint').setAttribute('aria-expanded', String(visible));
+      $('hint').innerHTML = icon('bulb') + (visible ? 'Hide formula' : 'Show formula');
+    };
+    $('reveal').onclick = () => { session.answers.push(null); drawExercise(true); };
+    if (focus) $('prompt').focus();
+  }
+
+  function summary(wrong, score) {
+    const { order, answers } = session;
+    const rows = order.map((id, i) => {
+      const q = questions[id], solution = solve(q), a = answers[i];
+      const label = a === null ? 'Skipped' : a === solution.result ? 'Correct' : 'You entered ' + fmt(a);
+      return `<div class="result"><div class="row"><b>Q${id+1} · ${q.key}</b>
+        <span class="strong ${wrong.includes(id) ? '' : 'good'}">${label}</span></div>
+        <span class="small">${solution.working} = ${solution.answer}</span></div>`;
+    }).join('');
+    $('exercise').innerHTML = `
+      <h2 class="summary" tabindex="-1" id="result">${score} of ${order.length} correct</h2>${rows}
+      <div class="actions">
+        ${wrong.length ? '<button class="primary" id="retry">Retry missed (' + wrong.length + ')</button>' : ''}
+        <button class="outline" id="restart">Repeat full set</button>
+      </div>`;
+    const note = wrong.length ? 'Review ' + [...new Set(wrong.map(id => questions[id].key))].join(', ') : 'All correct';
+    $('notes').innerHTML = `<div class="caps">Set ${session.code}</div><h3>${note}</h3>
+      <p>${wrong.length ? 'Retry just the missed and skipped questions, or review the formulas first.' :
+        'Try a new set to practise with different values.'}</p>
+      <button id="reference">View formula guide ${icon('arrow')}</button>`;
+    $('reference').onclick = () => show('guide');
+    if (wrong.length) $('retry').onclick = () => begin(session.code, wrong);
+    $('restart').onclick = () => begin(session.code);
+    $('result').focus();
+  }
+
+  function drawGuide() {
+    const cards = Object.entries(topics).map(([key, t]) => {
+      const ex = solve({key, hb:150, hct:450, rbc:50});
+      return `<article class="panel"><h2>${key}</h2><p>${t.full}</p><div class="math">${ex.formula}</div>
+        <p>${t.tip}</p><br><b>${ex.answer}</b><p class="small">${ex.working}</p></article>`;
+    }).join('');
+    $('guide').innerHTML = `
+      <p>Use Hb (haemoglobin) in g/dL, Hct (haematocrit or PCV) in %, and RBC (red cell count) in millions per µL.</p>
+      <p>Worked example for Hb 15.0 g/dL, Hct 45.0% and RBC 5.0 × 10⁶/µL</p>
+      <div class="guide-cards">${cards}</div>
+      <p>Keep all digits during the calculation. Round the final answer to one decimal place, rounding exact ties upwards.</p>
+      <p class="small">Further reading · <a href="https://www.ncbi.nlm.nih.gov/books/NBK260/" target="_blank" rel="noreferrer">Clinical Methods, chapter 152</a>
+        · <a href="https://courses.washington.edu/medch535/NEW/PDFs/4.Hematology_RBC.pdf#page=5" target="_blank" rel="noreferrer">University of Washington, RBC indices</a></p>
+      <button id="back" class="primary">Back to practice ${icon('arrow')}</button>`;
+    $('back').onclick = () => show('practice');
+  }
+
+  function drawWorksheet() {
+    const brand = `<div class="caps">HemeSteps · Set ${session.code} · Haematology</div>`;
+    const rows = questions.map((q,i) => `<tr><td>${i+1}. ${q.key}</td>
+      <td><span class="sheet-label">Hb </span>${fmt(q.hb)}<span class="sheet-label"> g/dL</span></td>
+      <td><span class="sheet-label">Hct </span>${fmt(q.hct)}<span class="sheet-label"> %</span></td>
+      <td><span class="sheet-label">RBC </span>${fmt(q.rbc)}<span class="sheet-label"> 10⁶/µL</span></td>
+      <td><span class="blank"></span> ${topics[q.key].unit}</td></tr>`).join('');
+    const key = questions.map((q,i) => {
+      const s = solve(q);
+      return `<tr><td>${i+1}. ${q.key}</td><td>${s.formula}</td><td>${s.working}</td><td><b>${s.answer}</b></td></tr>`;
+    }).join('');
+    $('pages').innerHTML = `
+      <article class="panel page">${brand}<h2>Red cell indices</h2>
+        <p>Calculate the requested index for each row. Round only your final answer to one decimal place.</p>
+        <table aria-label="Questions"><thead><tr><th>Find</th><th>Hb <small>g/dL</small></th><th>Hct <small>%</small></th>
+          <th>RBC <small>10⁶/µL</small></th><th>Answer</th></tr></thead><tbody>${rows}</tbody></table>
+        <b>Show your working</b><div class="working-space"></div>
+        <p class="small">Fictional examples for study only. Open set ${session.code} in HemeSteps to check your answers.</p>
+      </article>
+      <article class="panel page key" id="key" ${$('answers').checked ? '' : 'hidden'}>${brand}<h2>Answer key</h2>
+        <p>Use Hct as a percentage, Hb in g/dL and RBC in millions per µL.</p>
+        <table aria-label="Solutions"><thead><tr><th>Index</th><th>Formula</th><th>Substitution</th><th>Result</th></tr></thead><tbody>${key}</tbody></table>
+        ${Object.entries(topics).map(([k,t]) => `<p><b>${k} · ${t.full}</b><br>${t.note}</p>`).join('<br>')}
+      </article>`;
+  }
+
+  document.querySelectorAll('nav button').forEach(b => { b.onclick = () => show(b.dataset.view); });
+  $('answers').onchange = () => { $('key').hidden = !$('answers').checked; };
+  $('print').onclick = () => window.print();
+  $('set').onclick = () => {
+    $('notice').textContent = '';
+    $('join').value = '';
+    $('shareCode').textContent = session.code;
+    $('copyText').textContent = hosted ? 'Copy link' : 'Copy code';
+    $('sets').showModal();
+  };
+  $('share').onclick = async () => {
+    const value = hosted ? location.origin + location.pathname + '#set=' + session.code : session.code;
+    try {
+      await navigator.clipboard.writeText(value);
+      $('notice').textContent = hosted ? 'Link copied.' : 'Code copied.';
+    } catch {
+      $('notice').textContent = 'Select and copy this manually — ' + value;
+    }
+  };
+  $('close').onclick = () => $('sets').close();
+  $('choose').onsubmit = event => {
+    event.preventDefault();
+    const code = $('join').value;
+    if (!validCode(code)) return;
+    $('sets').close();
+    if (code !== session.code) begin(code, undefined, view);
+  };
+  $('new').onclick = () => {
+    if (session.answers.length && session.pos < session.order.length &&
+        !confirm('Start a new set and replace your current progress?')) return;
+    const next = (Number(session.code) + 1 + Math.floor(Math.random() * 999999)) % 1000000;
+    begin(String(next).padStart(6, '0'), undefined, view === 'sheet' ? 'sheet' : 'practice');
+  };
+  window.addEventListener('hashchange', () => {
+    const code = new URLSearchParams(location.hash.slice(1)).get('set');
+    if (validCode(code) && code !== session.code) begin(code);
+  });
+  drawGuide();
+  renderSet();
+})();
+</script>
+</body>
+</html>
